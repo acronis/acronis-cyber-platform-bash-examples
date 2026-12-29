@@ -37,7 +37,7 @@ _config_get_value() {
 			fi
 	fi
 	else
-		_die "The file $DIR/../cyber.platform.cfg.json. Please create a config file."
+		_die "The file $DIR/../cyber.platform.cfg.json doesn't exist. Please create a config file."
 	fi
 
 	echo "${_value}"

@@ -13,10 +13,10 @@ if test -f "${DIR}/../api_client.json" ; then
 	_check_tenant_id=$(_get_tenant_id_from_file "${DIR}/../api_client.json")
 
 	if [[ "$_check_tenant_id" = "null" ]]; then
-		_die "The file ${DIR}/../api_client.json has incorrect format. Please call ${DIR}/../authorization/01.create-api-client.sh to create it."
+		_die "The file ${DIR}/../api_client.json has incorrect format. Please call ${DIR}/../authorization/create-api-client.sh to create it."
 	fi
 else
-	_die "The file ${DIR}/../api_client.json doesn't exist. Please call ${DIR}/../authorization/01.create-api-client.sh to create it."
+	_die "The file ${DIR}/../api_client.json doesn't exist. Please call ${DIR}/../authorization/create-api-client.sh to create it."
 fi
 
 # Check an authorization token and renew if needed

@@ -11,27 +11,27 @@
 |Folder name|File name       |File description
 |-----------------------------------|--------------------------|--------------------------
 |`common`|`basis_functions.sh`    |Contains code basis functions to call the API: `_get_api_call_basic`,`_get_api_call_bearer`,`_get_api_call_bearer_with_response_code`, `_post_api_call_basic`, `_post_api_call_bearer` and `_put_api_call_bearer` as well as other utility functions described at the end of the manual. It's included in each file except `basic_api_checks.sh`.
-|`common`|`basic_api_checks.sh`    |Base sanity checks need to be performed before the API calls. It's included in each file except `basis_functions.sh`, `create-api-client.sh` and `issue_token.sh`.
-|`authorization`|`create-api-client.sh`   |Creates an API Client (`client_id`, `client_secret`) to generate a JWT token and access the API. The Basic Authentication is used. For Acronis Cyber Protect (Acronis Cyber Cloud 9.0) the Management Console can be used to create an API Client. The result of the script is stored in clear text `api_client.json` file. It's raw answer from the API call. For your solutions, please, implement secured storage for `client_id`, `client_secret` as they are credentials to access the API. The scrip asks for login and password to create an API Client.
-|`authorization`|`issue_token.sh`     |Issue a JWT token to access the API. The token is expired in 2 hours. During the sanity checks in `basic_api_checks.sh` an expiration time for the current token is checked and a token is reissued if needed. The result of the script is stored in clear text `api_token.json` file. It's raw answer from the API call. For your solutions, please, implement secured storage for a JWT token info as they are credentials to access the API.
+|`common`|`basic_api_checks.sh`    |Base sanity checks need to be performed before the API calls. It's included in each file except `basis_functions.sh`, `create-api-client.sh` and `issue-token.sh`.
+|`authorization`|`create-api-client.sh`   |Creates an API Client (`client_id`, `client_secret`) to generate a JWT token and access the API. The Basic Authentication is used. For Acronis Cyber Protect (Acronis Cyber Cloud 9.0) the Management Console can be used to create an API Client. The result of the script is stored in clear text `api_client.json` file. It's raw answer from the API call. For your solutions, please, implement secured storage for `client_id`, `client_secret` as they are credentials to access the API. The script asks for login and password to create an API Client.
+|`authorization`|`issue-token.sh`     |Issue a JWT token to access the API. The token is expired in 2 hours. During the sanity checks in `basic_api_checks.sh` an expiration time for the current token is checked and a token is reissued if needed. The result of the script is stored in clear text `api_token.json` file. It's raw answer from the API call. For your solutions, please, implement secured storage for a JWT token info as they are credentials to access the API.
 |`authorization`|`issue-token-with-customer-scope-for-bc.sh`     |Exchange a JWT token to a customer-scoped token to access protection API functionality. The token is expired as soon as the base token expired. Required to have `customer.json` to exchange a token. Not renewed automatically. Requires to be issued for all operations with plans and resources as they expected to be executed in a customer context.
-|`tenants`|`create-partner-tenant.sh`  |Creates a partner with name _Partner.Bash.Examples.v3_ and enables all available offering items dor them for an edition, specified in json configuration files `cyber.platform.cfg.json` and  `cyber.platform.cfg.defaults.json`.
+|`tenants`|`create-partner-tenant.sh`  |Creates a partner with name _Partner.Bash.Examples.v3_ and enables all available offering items for them for an edition, specified in json configuration files `cyber.platform.cfg.json` and  `cyber.platform.cfg.defaults.json`.
 |`tenants`|`create-customer-tenant.sh`  |Creates a customer for _Partner.Bash.Examples.v3_ with name _Customer.Bash.Examples.v3_ and enables all available offering items for them for an edition, specified in json configuration files `cyber.platform.cfg.json` and  `cyber.platform.cfg.defaults.json`.
 |`tenants`|`create-folder-tenant.sh`  |Creates a folder for _Partner.Bash.Examples.v3_ with name _Folder.Bash.Examples.v3_ and enables all available offering items for them for an edition, specified in json configuration files `cyber.platform.cfg.json` and  `cyber.platform.cfg.defaults.json`.
 |`users`|`create-user-for-customer-activate.sh`   |Creates a user for _Customer.Bash.Examples.v3_ and activate them by sending an e-mail. The script asks for a username and an e-mail to create.
 |`users`|`assign-customer-user-backup-role.sh`   | Assign a user of _Customer.Bash.Examples.v3_ the `backup_user` role.
-|`users`|`create-user-partner-customer-activate.sh`   |Creates a user for _Partner.Bash.Examples.v3_ and activate them by sending an e-mail. The script asks for a username and an e-mail to create.
+|`users`|`create-user-for-partner-activate.sh`   |Creates a user for _Partner.Bash.Examples.v3_ and activate them by sending an e-mail. The script asks for a username and an e-mail to create.
 |`users`|`assign-partner-user-admin-role.sh`   | Assign a user of _Partner.Bash.Examples.v3_ the `partner_admin` role.
 |`usages`|`get-tenant-usage.sh`    |Gets usage for the root tenant.
-|`reports`|`create-report-retrieve.sh`  |Create an one time report to save for the root tenant, wait till its creation and download.
-|`reports`|`create-report-with-sku-retrieve.sh`  |Create an one time report for direct partners and SKU information included to save for the root tenant, wait till its creation and download.
+|`reports`|`create-report-retrieve.sh`  |Create a one time report to save for the root tenant, wait till its creation and download.
+|`reports`|`create-report-with-sku-retrieve.sh`  |Create a one time report for direct partners and SKU information included to save for the root tenant, wait till its creation and download.
 |`agent`|`get-agent-installation-token.sh`|Create an Agent installation token for a user tenant.
 |`agent`|`agent-installation.sh`|A sample to installing the Agent installation with no user prompts with default settings using an Agent installation token to register at the Acronis Cyber Cloud.
 |`agent`|`get-all-agents-info.sh`|Get list of all Acronis Agents for tenants subtree where the root tenant is a tenant for which an API Client is created.
 |`agent`|`get-all-agents-info-for-customer.sh`|Get list of all Acronis Agents for tenants subtree where the root tenant is a previously created customer.
-|`monitoring`|`get-all-tasks-for-the-last-week.sh`|Get the list of all tasks competed during the last week.
-|`monitoring`|`get-all-activities-for-the-last-week.sh`|Get the list of all activities competed during the last week.
-|`monitoring`|`get-all-alerts-for-the-last-week.sh`|Get the list of all alerts competed during the last week.
+|`monitoring`|`get-all-tasks-for-the-last-week.sh`|Get the list of all tasks completed during the last week.
+|`monitoring`|`get-all-activities-for-the-last-week.sh`|Get the list of all activities completed during the last week.
+|`monitoring`|`get-all-alerts-for-the-last-week.sh`|Get the list of all alerts updated during the last week.
 |`monitoring`|`get-all-tasks-with-pagination.sh`|Get the list of all tasks with pagination.
 |`monitoring`|`get-all-activities-with-pagination.sh`|Get the list of all activities with pagination.
 |`monitoring`|`get-all-alerts-with-pagination.sh`|Get the list of all alerts with pagination.
@@ -60,11 +60,11 @@
 
 ## Prerequisites and basis information
 
-!!! note The GitHub repository contains not only code for this Hans-on Lab but other advanced code examples. Please, check [Code Directory](#code-directory) for details.
+!!! note The GitHub repository contains not only code for this Hands-on Lab but other advanced code examples. Please, check [Code Directory](#code-directory) for details.
 
 To access the API we use `curl` utility, to process JSON, we use `jq` utility. So, please, be sure that you have `curl` and `jq` available.
 
-To simplify code basis functions to call the API have created: `_get_api_call_basic`,
+To simplify code basis functions to call the API have been created: `_get_api_call_basic`,
 `_get_api_call_bearer`, `_get_api_call_bearer_with_response_code`, `_post_api_call_basic`, `_post_api_call_bearer` and `_put_api_call_bearer` as well as other utility functions.
 
 You can find descriptions and code at the end of the article.
@@ -81,7 +81,7 @@ A `cyber.platform.cfg.json` file example:
 }
 ```
 
-The API Call trace functionality is also available. By default, API calls are not traced as `trace` set to 0 in `cyber.platform.cfg.defaults.json` file, which you might create, but you can override it in `cyber.platform.cfg.json` file if you need it. As soon as its enabled you will see in `STDERR` `curl` API calls with all parameters as well as a raw response form the calls.
+The API Call trace functionality is also available. By default, API calls are not traced as `trace` set to 0 in `cyber.platform.cfg.defaults.json` file, which you might create, but you can override it in `cyber.platform.cfg.json` file if you need it. As soon as it's enabled you will see in `STDERR` `curl` API calls with all parameters as well as a raw response from the calls.
 
 A `cyber.platform.cfg.defaults.json` file example:
 
@@ -99,8 +99,8 @@ A `cyber.platform.cfg.defaults.json` file example:
 
 ### Implementation details
 
-A JWT token with a limited time to life approach is used to securely manage access of any API clients, like our scripts, for the Acronis Cyber Cloud. Using a login and password for a specific user is not a secure and manageable way to create a token, but technically it's possible. Thus, we create an API client with a client id and a client secret to use as credentials to issue a JWT token.
-To create an API Client, we call the `/clients` end-point with POST request specifying in the JSON body of the request a tenant we want to have access to. To authorize this the request, the Basic Authorization with user login and password for Acronis Cyber Cloud is used.
+A JWT token with a limited time to live approach is used to securely manage access of any API clients, like our scripts, for the Acronis Cyber Cloud. Using a login and password for a specific user is not a secure and manageable way to create a token, but technically it's possible. Thus, we create an API client with a client id and a client secret to use as credentials to issue a JWT token.
+To create an API Client, we call the `/clients` end-point with POST request specifying in the JSON body of the request a tenant we want to have access to. To authorize the request, the Basic Authorization with user login and password for Acronis Cyber Cloud is used.
 
 !!! note In Acronis Cyber Cloud 9.0 API Client credentials can be generated in the Management Portal.
 
@@ -144,7 +144,7 @@ _json='{
    }'
 ```
 
-!!! note `client_name` value defines the name you will see in the ACC 9.0 Management Console. For real integrations, please, name it carefully to have a way to identify it in a future.
+!!! note `client_name` value defines the name you will see in the ACC 9.0 Management Console. For real integrations, please, name it carefully to have a way to identify it in the future.
 
 ```bash
 # To create an API Client
@@ -162,9 +162,9 @@ _post_api_call_basic "api/2/clients" \
 
 !!! note A generated client is inherited access rights from a user used for the generation but it's disconnected from them. You don't need to issue a new client even if the user account is removed from Acronis Cloud.
 
-!!! warning Treat API Clients as a specific service account with access to your cloud. All internal security policies applied to your normal account operations should be in place for API Clients. Thus, don't create new API Clients if you don't really required and disable/delete unused API Clients through the Management Console or API Calls.
+!!! warning Treat API Clients as a specific service account with access to your cloud. All internal security policies applied to your normal account operations should be in place for API Clients. Thus, don't create new API Clients if you don't really require them and disable/delete unused API Clients through the Management Console or API Calls.
 
-!!! warning You can receive a `client_secret` only once, just at the issue time. If you loose your `client_secret` further you must reset secret for the client through the Management Console or API Calls. Please, be aware, that all the tokens will be invalidated.
+!!! warning You can receive a `client_secret` only once, just at the issue time. If you lose your `client_secret` further you must reset secret for the client through the Management Console or API Calls. Please, be aware, that all the tokens will be invalidated.
 
 !!! danger You need to securely store the received credentials. For simplicity of the demo code, a simple JSON format is used for `api_client.json` file. Please remember to implement secure storage for your client credentials.
 
@@ -177,7 +177,7 @@ _post_api_call_basic "api/2/clients" \
 5. Press `Enter`. You should see request for login. Type it and press `Enter`. You should see request for password. Type it and press `Enter`
 6. If you enter login and password correctly, the script just makes a series of API calls silently and exit. If you make a mistake, you receive a detailed error description. For example, below a `401 Unauthorized` error, which means your login or/and password are incorrect.
 ![401 Unauthorized](images/bash_002.jpg)
-7. Type `jq < api_client.json` and press `Enter`. You should see highlighted JSON file with an API Client information. If you can see something similar to picture bellow, you successfully created an API Client and can follow to the next exercise.
+7. Type `jq < api_client.json` and press `Enter`. You should see highlighted JSON file with an API Client information. If you can see something similar to picture below, you successfully created an API Client and can follow to the next exercise.
 ![api_client.json](images/bash_003.jpg)
 
 ## Exercise 2: Issue a token to access the API
@@ -273,9 +273,9 @@ _renew_token_if_needed() {
 
 ### Step-by-step execution and checks
 
-1. Type `./iss` and press `Tab`, it should autocomplete to the `./issue_token`, add `.sh` to have `./issue_token.sh`
+1. Type `./iss` and press `Tab`, it should autocomplete to the `./issue-token`, add `.sh` to have `./issue-token.sh`
 2. Press `Enter`. If `api_client.json` file exists and contains correct information, the script just makes a series of API calls silently and exit. If you make a mistake, you receive a detailed error description.
-3. Type `jq < api_token.json` and press `Enter`. You should see highlighted JSON file with a token information. If you can see something similar to picture bellow, you successfully issued a token and can follow to the next exercise.
+3. Type `jq < api_token.json` and press `Enter`. You should see highlighted JSON file with a token information. If you can see something similar to picture below, you successfully issued a token and can follow to the next exercise.
 ![api_token.json](images/bash_004.jpg)
 4. Including `common/basic_api_checks.sh` file in each following scripts we ensure that a token will be reissued if needed before any API call.
 5. Check `common/basic_api_checks.sh` file to verify that you can understand implementation details described above.
@@ -459,7 +459,7 @@ _get_api_call_bearer_with_response_code "api/2/users/check_login?username=${_use
            read -r _response_code
            read -r # here we would read the response body if need it
            if [[ $_response_code != 204 ]] ; then
-              _die  "The username ${_username} is already exists."
+              _die  "The username ${_username} already exists."
            fi
           }
 
@@ -519,7 +519,7 @@ At this point, we've created a partner, a customer, enable offering items for th
 
 1. Type `cd ..` and press `Enter`. You return to the main folder. Type `cd /ten` and press `Tab`, it should autocomplete to the `cd /tenants`. Type `./create-p` and press `Tab`, it should autocomplete to the `./create-partner-tenant.sh`.
 2. Press `Enter`. If `api_client.json` file exists and contains correct information, the script just makes a series of API calls silently and exit. If you make a mistake, you receive a detailed error description.
-3. Type `jq < partner.json` and press `Enter`. You should see highlighted JSON file with a partner information. If you can see something similar to picture bellow, you successfully created a partner.
+3. Type `jq < partner.json` and press `Enter`. You should see highlighted JSON file with a partner information. If you can see something similar to picture below, you successfully created a partner.
 
 ![partner.json](images/bash_005.jpg)
 4. Type `jq < offering_items_available_for_child.json` and press `Enter`. You should see highlighted JSON file with a available for partner offering items information. Scroll down and look to possible values and fields.
@@ -531,22 +531,22 @@ At this point, we've created a partner, a customer, enable offering items for th
 
 1. Type `./create-c` and press `Tab`, it should autocomplete to the `./create-customer-tenant.sh`.
 2. Press `Enter`. If `api_client.json` file exists and contains correct information, the script just makes a series of API calls silently and exit. If you make a mistake, you receive a detailed error description.
-3. Type `jq < customer.json` and press `Enter`. You should see highlighted JSON file with a customer information. If you can see something similar to picture bellow, you successfully created a customer.
+3. Type `jq < customer.json` and press `Enter`. You should see highlighted JSON file with a customer information. If you can see something similar to picture below, you successfully created a customer.
 ![customer.json](images/bash_008.jpg)
 4. Type `jq < offering_items_available_for_customer_child.json` and press `Enter`. You should see highlighted JSON file with a available for customer offering items information. Scroll down and look to possible values and fields.
 ![offering_items_available_for_customer_child.json](images/bash_009.jpg)
-5. Compare offering items available for partner anc customer using following command `diff <(jq -S . offering_items_available_for_child.json) <(jq -S . offering_items_available_for_customer_child.json)`. Note the difference.
+5. Compare offering items available for partner and customer using following command `diff <(jq -S . offering_items_available_for_child.json) <(jq -S . offering_items_available_for_customer_child.json)`. Note the difference.
 6. Open the Management Portal and check that a new customer with name _MyBashCustomer_ was created under _MyBashPartner_ and for them all offering items for standard edition were enabled.
 ![Management Portal](images/bash_010.jpg)
 
-#### Create user, activate them by sending a e-mail and enable backup services
+#### Create user, activate them by sending an e-mail and enable backup services
 
 1. Type `cd ..` and press `Enter`. You return to the main folder.  Type `cd /use` and press `Tab`, it should autocomplete to the `cd /users`. Press `Enter`. Type `./cre` and press `Tab`, it should autocomplete to the `./create-user-for-`, type `c`, press `Tab`, you should have `./create-user-for-customer-activate.sh`.
 2. Press `Enter`. You should see request for expected username and e-mail. Type them and press `Enter` each time.
 ![Username](images/bash_011.jpg)
-3. If `api_client.json` file exists and contains correct information, and a user with this username doesn't exists, the script just makes a series of API calls silently and exit. If a user with provided username exists or any other issue exists, you receive a detailed error description.
+3. If `api_client.json` file exists and contains correct information, and a user with this username doesn't exist, the script just makes a series of API calls silently and exit. If a user with provided username exists or any other issue exists, you receive a detailed error description.
 ![User exists](images/bash_012.jpg)
-4. Type `jq < user.json` and press `Enter`. You should see highlighted JSON file with a user information. If you can see something similar to picture bellow, you successfully created and activated a user.
+4. Type `jq < user.json` and press `Enter`. You should see highlighted JSON file with a user information. If you can see something similar to picture below, you successfully created and activated a user.
 ![User info](images/bash_013.jpg)
 5. Wait till you receive activation e-mail and follow the activation procedure.
 6. Open the Management Portal and check that a new user with provided username was created  under _MyBashCustomer_ and it's in an active state.
@@ -581,7 +581,7 @@ DIR=$(dirname "${THIS}")
 . "${DIR}/../common/basic_api_checks.sh"
 ```
 
-9. Then `personal_tenant_id` should be retrieved from `user.json` file. As there are not helper functions for that, `jq` and `sed` will be used to retrieve. Enter the following code
+9. Then `personal_tenant_id` should be retrieved from `user.json` file. As there are no helper functions for that, `jq` and `sed` will be used to retrieve. Enter the following code
 
 ```bash
 _personal_tenant_id=$(jq '.personal_tenant_id' < user.json | sed -e 's/^"//' -e 's/"$//')
@@ -594,7 +594,7 @@ just after
 _user_id=$(_get_id_from_file user.json)
 ```
 
-10. Now all the information to build a JSON body for our request to the API endpoint. Just after thr previous `_personal_tenant_id` code, enter the following code
+10. Now all the information to build a JSON body for our request to the API endpoint. Just after the previous `_personal_tenant_id` code, enter the following code
 
 ```bash
 _json='{"items": [
@@ -676,7 +676,7 @@ _put_api_call_bearer "api/2/users/${_user_id}/access_policies" \
 ```
 
 15. Save it. Exit the editor. Type `./my` and press `Tab`, it should autocomplete to the `./my-assign-user-backup-role.sh`.
-16. Press `Enter`. If `api_client.json` file exists and contains correct information, the script just makes a sAPI call and return current list of the user access policies and exit. If you make a mistake, you receive a detailed error description.
+16. Press `Enter`. If `api_client.json` file exists and contains correct information, the script just makes an API call and return current list of the user access policies and exit. If you make a mistake, you receive a detailed error description.
 ![Access policies](images/bash_016.jpg)
 17.  Open the Management Portal and check that the user has the assigned role.
 ![Management Portal](images/bash_017.jpg)
@@ -707,9 +707,9 @@ _get_api_call_bearer "api/2/tenants/${_tenant_id}/usages" \
 
 ### Step-by-step execution and checks
 
-1. Type `cd ..` and press `Enter`. You return to the main folder.  Type `cd /usa` and press `Tab`, it should autocomplete to the `cd /usage`. Press `Enter`. Type `./get` and press `Tab`, it should autocomplete to the `./get-tenant-usage.sh`.
+1. Type `cd ..` and press `Enter`. You return to the main folder.  Type `cd /usa` and press `Tab`, it should autocomplete to the `cd /usages`. Press `Enter`. Type `./get` and press `Tab`, it should autocomplete to the `./get-tenant-usage.sh`.
 2. Press `Enter`. If `api_client.json` file exists and contains correct information, the script just makes a series of API calls silently and exit. If you make a mistake, you receive a detailed error description.
-3. Type `jq < *_usage.json` and press `Enter`. You should see highlighted JSON file with a usage information. If you can see something similar to picture bellow, you successfully retrieve the usage.
+3. Type `jq < *_usage.json` and press `Enter`. You should see highlighted JSON file with a usage information. If you can see something similar to picture below, you successfully retrieve the usage.
 ![Usage](images/bash_017.jpg)
 
 ## Exercise 5: Create and download simple report
@@ -803,7 +803,7 @@ curl --compressed \
 1. Type `cd ..` and press `Enter`. You return to the main folder.  Type `cd /rep` and press `Tab`, it should autocomplete to the `cd /reports`. Press `Enter`. Type `./cre` and press `Tab`, it should autocomplete to the `./create-report-retrieve.sh`.
 2. Press `Enter`. If `api_client.json` file exists and contains correct information, the script just makes a series of API calls silently and then download report. If you make a mistake, you receive a detailed error description.
 ![Download Report](images/bash_019.jpg)
-3. Type `jq < created_report.json` and press `Enter`. You should see highlighted JSON file with the crated report information. If you can see something similar to picture bellow, you successfully created the report.
+3. Type `jq < created_report.json` and press `Enter`. You should see highlighted JSON file with the created report information. If you can see something similar to picture below, you successfully created the report.
 ![Created Report](images/bash_020.jpg)
 4. Type `jq < *_report_status.json` and press `Enter`. You should see highlighted JSON file with the stored report information.
 ![Stored Report](images/bash_021.jpg)
@@ -814,7 +814,7 @@ curl --compressed \
 
 ### Implementation details
 
-It's technically possibly to identify your API calls as they are connected to your API Client. But still it's required a lot of efforts and hard to find in your Audit log at the Management Portal for your. Thus to better support your development effort it would be a great idea to identify your integrations and API calls somehow. Traditional way to do it in a RESTFul word is using the `User-Agent` header.
+It's technically possible to identify your API calls as they are connected to your API Client. But still it's required a lot of efforts and hard to find in your Audit log at the Management Portal for you. Thus to better support your development effort it would be a great idea to identify your integrations and API calls somehow. Traditional way to do it in a RESTful world is using the `User-Agent` header.
 
 There are common recommendations how to build your `User-Agent` header:
 
@@ -873,7 +873,7 @@ Get started today, register on the [Acronis Developer Portal](https://developer.
 
 ## Appendix: Some basis functions used in code
 
-As you can see, to simplify code we created some basis functions to call the API. Below, you can find some of that functions with base descriptions
+As you can see, to simplify code we created some basis functions to call the API. Below, you can find some of those functions with base descriptions
 
 `_die` function is used to output error to the `STDERR` and stop the execution of scripts
 
@@ -903,7 +903,7 @@ if test -f cyber.platform.cfg.json ; then
           fi
 fi
 else
-     _die "The file cyber.platform.cfg.json. Please create a config file."
+     _die "The file cyber.platform.cfg.json doesn't exist. Please create a config file."
 fi
 
 echo "${_value}"
