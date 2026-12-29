@@ -32,7 +32,7 @@ _get_api_call_bearer_with_response_code "api/2/users/check_login?username=${_use
 											read -r _response_code
 											read -r # here we would read the response body if need it
 											if [[ $_response_code != 204 ]] ; then
-  												_die  "The username ${_username} is already exists."
+  												_die  "The username ${_username} already exists."
 											fi
 										}
 
